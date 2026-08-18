@@ -1,0 +1,73 @@
+<!-- INI BAGIAN ROW: DIULANG UNTUK SETIAP VOUCHER -->
+<div class="vcard" style="width:286px;height:174px;display:inline-block;vertical-align:top;background:#ffffff;border:1px solid #cfd6dd;border-radius:6px;overflow:hidden;box-sizing:border-box;box-shadow:0 1px 2px rgba(30,60,90,.06);font-family:Arial,'Arial Unicode MS',Helvetica,sans-serif;">
+
+  <!-- bar atas brand : 38px + strip aksen 2px = 40px -->
+  <div style="background:linear-gradient(90deg,#0f3c5c,#1e5f8a);color:#ffffff;height:38px;padding:0 12px;display:table;width:100%;box-sizing:border-box;">
+    <div style="display:table-cell;vertical-align:middle;font-size:17px;font-weight:bold;letter-spacing:2px;">
+      SKY<span style="color:#52b9ff;">LINE</span>
+    </div>
+    <div style="display:table-cell;vertical-align:middle;text-align:right;">
+      <span style="display:inline-block;font-size:7.5px;letter-spacing:1.5px;text-transform:uppercase;color:#bcdcf0;border:1px solid #3d7ba4;border-radius:10px;padding:2px 7px;">Hotspot WiFi</span>
+    </div>
+  </div>
+  <div style="height:2px;width:100%;background:linear-gradient(90deg,#52b9ff,#7fd0ff);box-sizing:border-box;"></div>
+
+  <!-- kolom username & password : 58px -->
+  <div style="display:table;width:100%;height:58px;box-sizing:border-box;">
+    <div style="display:table-cell;width:50%;text-align:center;vertical-align:middle;">
+      <div style="font-size:7px;text-transform:uppercase;letter-spacing:2px;color:#9aa5ad;">Username</div>
+      <div style="display:inline-block;margin-top:3px;background:#f2f7fb;border:1px solid #e0ebf3;border-radius:4px;padding:2px 10px;font-size:13px;font-weight:bold;color:#0f3c5c;word-break:break-all;line-height:1.3;max-width:118px;">%u_username%</div>
+    </div>
+    <div style="display:table-cell;width:50%;text-align:center;vertical-align:middle;border-left:1px solid #eef2f6;">
+      <div style="font-size:7px;text-transform:uppercase;letter-spacing:2px;color:#9aa5ad;">Password</div>
+      <div style="display:inline-block;margin-top:3px;background:#fff6f4;border:1px solid #f3d4cd;border-radius:4px;padding:2px 10px;font-size:13px;font-weight:bold;color:#c2452f;word-break:break-all;line-height:1.3;max-width:118px;">%u_password%</div>
+    </div>
+  </div>
+
+  <!-- isi tengah: paket, masa, harga + QR : 56px -->
+  <div style="height:56px;padding:4px 10px;box-sizing:border-box;border-top:1px solid #eef2f6;">
+    <div style="width:44px;height:44px;float:right;margin-left:8px;background:#ffffff;padding:2px;border:1px solid #dbe3ea;border-radius:4px;box-sizing:border-box;overflow:hidden;box-shadow:0 1px 2px rgba(30,70,110,.08);">
+      <div class="qr" id="qr_%u_username%" data-u="%u_username%" data-p="%u_password%" data-url="http://sky.com" data-dst="http://www.msftconnecttest.com/redirect" style="width:100%;height:100%;"></div>
+    </div>
+    <div style="font-size:9.5px;line-height:1.5;color:#44525e;overflow:hidden;">
+      <div><span style="color:#a0aab4;">Paket&nbsp;:</span>&nbsp;<span style="font-weight:bold;color:#123f5f;">%u_actualProfileName%</span></div>
+      <div><span style="color:#a0aab4;">Masa&nbsp;:</span>&nbsp;<span class="masa" style="font-weight:bold;color:#123f5f;">%u_limitUptime%</span></div>
+    </div>
+    <div style="font-size:14px;font-weight:bold;color:#e23b2e;margin-top:2px;">%u_moneyPaid%</div>
+  </div>
+
+  <!-- footer kartu : 18px -->
+  <div style="height:18px;background:#0f3c5c;border-top:1px solid #0a2c44;padding:3px 8px;font-size:7.5px;line-height:12px;color:#a9c4d8;text-align:center;letter-spacing:0.4px;box-sizing:border-box;overflow:hidden;white-space:nowrap;">
+    Login di <b style="color:#ffffff;">http://hotspot.skyline.net</b> &nbsp;&bull;&nbsp; SSID <b style="color:#ffffff;">SKYLINE-WIFI</b>
+  </div>
+</div>
+<script type="text/javascript">
+  $(function(){
+    $(".qr").each(function(){
+      var u = $(this).data("u") || $(this).attr("id").replace("qr_","");
+      var p = $(this).data("p") || "";
+      var base = $(this).data("url") || "http://sky.com";
+      var dst = encodeURIComponent($(this).data("dst") || "http://www.msftconnecttest.com/redirect");
+      var url = base + "/login?dst=" + dst + "&username=" + encodeURIComponent(u) + "&password=" + encodeURIComponent(p);
+      $(this).qrcode({
+        render: "canvas",
+        width: 76,
+        height: 76,
+        text: url
+      });
+      $(this).find("canvas").css({ "width": "38px", "height": "38px" });
+    });
+    $(".masa").each(function(){
+      var el = $(this);
+      var s = el.text().trim().toLowerCase().replace(/\s+/g," ");
+      var map = "";
+      var m;
+      m = s.match(/^(\d+(?:\.\d+)?)\s*(jam|h|j)$/); if(m){ map = m[1]+" Jam"; }
+      m = s.match(/^(\d+(?:\.\d+)?)\s*(bulan|m|mo|mn|ths?|tahun)$/i); if(m){ var mm=parseFloat(m[1]); map = (mm>=2 ? mm+" Bulan" : "1 Bulan"); }
+      m = (!map) ? s.match(/^(\d+(?:\.\d+)?)\s*(minggu|w|mng)$/i) : null; if(m){ var w=parseFloat(m[1]); map = (w*7>=28) ? "1 Bulan" : (w*7)+" Hari"; }
+      m = (!map) ? s.match(/^(\d+(?:\.\d+)?)\s*(hari|d|hri)$/i) : null; if(m){ var d=parseFloat(m[1]); map = (d>=28) ? "1 Bulan" : (d>1 ? d+" Hari" : "1 Hari"); }
+      if(!map){ map = el.text(); }
+      el.text(map);
+    });
+  });
+</script>
